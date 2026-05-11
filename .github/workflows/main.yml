@@ -33,7 +33,7 @@ jobs:
 
       - name: Create RDP User (Passwordless)
         run: |
-          New-LocalUser -Name "RDP" -NoPassword -AccountNeverExpires -PasswordNeverExpires
+          New-LocalUser -Name "RDP" -NoPassword -AccountNeverExpires
           Set-LocalUser -Name "RDP" -PasswordNeverExpires $true -UserMayChangePassword $false
           Add-LocalGroupMember -Group "Administrators" -Member "RDP"
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "RDP"
